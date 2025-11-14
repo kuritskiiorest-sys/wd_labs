@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Форми</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="header-container">
+    <header>
+      <h1>Назва сайту</h1>
+      <nav class="menu">
+      <a href="#registration">Форма реєстрації</a>
+      <a href="#" onclick="openLogin()">Форма входу</a>
+      <a href="#feedback">Форма зворотного зв'язку</a>
+    </nav>
+    </header>
+  </div>
+
+  <main>
+    <h2>Text wrapping around an image</h2>
+    <p>
+      <img src="images/147853-1.jpg" alt="Example" class="float-left">
+      Це приклад тексту, який обтікає картинку. Ви можете додавати будь-яку кількість тексту, і він буде красиво обтікати зліва або справа від картинки.  
+      Ілон Маск — американський підприємець, інженер і винахідник південноафриканського походження. Він є засновником та керівником компаній SpaceX, Tesla, Neuralink, а також брав участь у створенні PayPal.  
+      Маск відомий своїми амбіційними проектами з колонізації Марса, розвитку електромобілів та інновацій у галузі штучного інтелекту.  
+    </p>
+
+    <h2>Overlapping images</h2>
+    <div class="image-stack">
+      <img src="images/147853-1.jpg" alt="Red">
+      <img src="images/R.png" alt="Green">
+      <img src="images/SpaceX-Symbol.jpg" alt="Blue">
+    </div>
+  </main>
+
+  <!-- Форма реєстрації -->
+  <section id="registration" class="form-block registration">
+    <h2>Форма реєстрації</h2>
+    <form>
+      <div class="form-grid">
+        <div>
+          <label>Ім’я:</label><input type="text" required>
+          <label>Прізвище:</label><input type="text" required>
+          <label>Стать:</label>
+          <div>
+            <input type="radio" name="gender" value="male" required> Чоловіча
+            <input type="radio" name="gender" value="female"> Жіноча
+          </div>
+          <label>Вік:</label><input type="number" min="1" max="120" value="21">
+          <label>Дата народження:</label><input type="date">
+        </div>
+        <div>
+          <label>Країна проживання:</label>
+          <select required>
+            <option value="">Оберіть країну</option>
+            <option>Україна</option>
+            <option>Польща</option>
+            <option>Німеччина</option>
+          </select>
+          <label>Номер телефону:</label><input type="tel" placeholder="+38(0XX)XXX-XX-XX">
+          <label>Соцмережа:</label><input type="url" placeholder="Посилання">
+          <label>Електронна пошта:</label><input type="email" required>
+          <label>Пароль:</label><input type="password" required>
+        </div>
+      </div>
+      <label><input type="checkbox" required> Чи згідні Ви з умовами?</label>
+      <div class="buttons">
+        <button type="submit">Зареєструватися</button>
+        <button type="reset">Відміна</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Випливаюча форма входу -->
+  <div class="modal" id="loginModal">
+    <form class="modal-form">
+      <fieldset>
+        <legend>Форма входу</legend>
+        <label>Логін:</label><input type="text" required>
+        <label>Пароль:</label><input type="password" required>
+        <button type="submit">Увійти</button>
+        <button type="button" onclick="closeLogin()">Закрити</button>
+      </fieldset>
+    </form>
+  </div>
+
+  <!-- Форма зворотного зв’язку -->
+  <section id="feedback" class="form-block feedback">
+    <h2>Форма зворотного зв’язку</h2>
+    <form>
+      <label>Ім’я:</label><input type="text" required>
+      <label>Ел. пошта:</label><input type="email" required>
+      <label>Тип повідомлення:</label>
+      <select>
+        <option>Загальне</option>
+        <option>Підтримка</option>
+        <option>Скарга</option>
+      </select>
+      <label>Повідомлення:</label>
+      <textarea rows="5" required></textarea>
+      <button type="submit">Відправити</button>
+    </form>
+  </section>
+
+  <!-- Соцмережі -->
+  <footer class="social">
+    <p>Посилання на соцмережі</p>
+    <div class="icons">
+      <a href="https://twitter.com/elonmusk" target="_blank">Twitter</a>
+      <a href="mailto:info@spacex.com">Email</a>
+      <a href="https://www.linkedin.com/in/elonmusk" target="_blank">LinkedIn</a>
+      <a href="contact.html">Контактна сторінка</a>
+    </div>
+    <p><small>© Ілон Маск</small></p>
+  </footer>
+
+  <script>
+    function openLogin() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+
+    function closeLogin() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+
+    window.addEventListener('click', function(event) {
+      const modal = document.getElementById("loginModal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
